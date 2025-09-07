@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Handbags Collection | Bella Vita</title>
+    <meta name="description" content="Browse our exquisite collection of Italian luxury handbags, crafted from premium full-grain leathers with signature gold hardware.">
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles & Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        porcelain: '#F7F5F2',
+                        offwhite: '#FBFAF7',
+                        charcoal: '#111111',
+                        warmgray: '#6E6E6E',
+                        gold: '#C4A962',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .product-card:hover .quick-view {
+            opacity: 1;
+        }
+        .filter-overlay {
+            transition: all 0.3s ease;
+        }
+        .filter-overlay.closed {
+            transform: translateX(100%);
+        }
+        .color-swatch {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            border: 1px solid #e5e7eb;
+        }
+        .color-swatch.active {
+            outline: 2px solid #C4A962;
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body class="font-sans bg-offwhite text-charcoal antialiased">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="/" class="text-2xl font-serif tracking-wider">BELLA VITA</a>
+            
+            <!-- Main Navigation -->
+            <nav class="hidden lg:flex space-x-8">
+                <a href="#" class="hover:text-gold transition">Handbags</a>
+                <a href="#" class="hover:text-gold transition">Totes</a>
+                <a href="#" class="hover:text-gold transition">Crossbody</a>
+                <a href="#" class="hover:text-gold transition">Shoulder Bags</a>
+                <a href="#" class="hover:text-gold transition">New Arrivals</a>
+            </nav>
+            
+            <!-- Utility Icons -->
+            <div class="flex items-center space-x-6">
+                <button class="hover:text-gold transition">
+                    <i data-feather="search"></i>
+                </button>
+                <button class="hover:text-gold transition">
+                    <i data-feather="user"></i>
+                </button>
+                <button class="hover:text-gold transition">
+                    <i data-feather="heart"></i>
+                </button>
+                <button class="hover:text-gold transition relative">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="absolute -top-2 -right-2 bg-gold text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Breadcrumbs -->
+    <div class="bg-porcelain py-4">
+        <div class="container mx-auto px-4">
+            <nav class="flex text-sm" aria-label="Breadcrumb">
+                <ol class="inline-flex items-center space-x-1 md:space-x-2">
+                    <li class="inline-flex items-center">
+                        <a href="/" class="inline-flex items-center hover:text-gold transition">
+                            <i data-feather="home" class="w-4 h-4 mr-2"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li>
+                        <div class="flex items-center">
+                            <i data-feather="chevron-right" class="w-4 h-4 text-warmgray"></i>
+                            <span class="ml-2">Handbags</span>
+                        </div>
+                    </li>
+                </ol>
+            </nav>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="py-8">
+        <div class="container mx-auto px-4">
+            <!-- Page Header -->
+            <div class="mb-8">
+                <h1 class="text-3xl md:text-4xl font-serif mb-2">Handbags Collection</h1>
+                <p class="text-warmgray">Exquisite Italian craftsmanship in premium leathers</p>
+            </div>
+            
+            <!-- Filters & Sort -->
+            <div class="flex flex-col md:flex-row justify-between items-start md:items-center mb-8">
+                <!-- Filter Button (Mobile) -->
+                <button class="md:hidden flex items-center mb-4 md:mb-0 hover:text-gold transition" onclick="toggleFilters()">
+                    <i data-feather="filter" class="w-4 h-4 mr-2"></i>
+                    Filters
+                </button>
+                
+                <!-- Active Filters -->
+                <div class="flex-1 flex flex-wrap items-center gap-2 mb-4 md:mb-0">
+                    <span class="text-sm">Active filters:</span>
+                    <div class="bg-porcelain px-3 py-1 text-sm rounded-full flex items-center">
+                        <span>Leather</span>
+                        <button class="ml-1 hover:text-gold">
+                            <i data-feather="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                    <div class="bg-porcelain px-3 py-1 text-sm rounded-full flex items-center">
+                        <span>₹10,000 - ₹20,000</span>
+                        <button class="ml-1 hover:text-gold">
+                            <i data-feather="x" class="w-3 h-3"></i>
+                        </button>
+                    </div>
+                    <button class="text-sm text-gold hover:underline">Clear all</button>
+                </div>
+                
+                <!-- Sort -->
+                <div class="flex items-center">
+                    <span class="text-sm mr-2">Sort by:</span>
+                    <select class="bg-transparent border-0 text-sm focus:ring-0 focus:border-gold">
+                        <option>Featured</option>
+                        <option>Newest</option>
+                        <option>Price: Low to High</option>
+                        <option>Price: High to Low</option>
+                        <option>Best Rated</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="flex">
+                <!-- Filters Sidebar (Desktop) -->
+                <aside class="hidden md:block w-64 pr-8">
+                    <div class="space-y-8">
+                        <!-- Price Filter -->
+                        <div>
+                            <h3 class="font-medium mb-4">Price</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="price1" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="price1" class="ml-2 text-sm">Under ₹10,000</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="price2" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="price2" class="ml-2 text-sm">₹10,000 - ₹20,000</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="price3" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="price3" class="ml-2 text-sm">₹20,000 - ₹30,000</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="price4" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="price4" class="ml-2 text-sm">Over ₹30,000</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Color Filter -->
+                        <div>
+                            <h3 class="font-medium mb-4">Color</h3>
+                            <div class="flex flex-wrap gap-2">
+                                <button class="color-swatch bg-black active"></button>
+                                <button class="color-swatch bg-white"></button>
+                                <button class="color-swatch bg-red-700"></button>
+                                <button class="color-swatch bg-amber-100"></button>
+                                <button class="color-swatch bg-green-800"></button>
+                                <button class="color-swatch bg-blue-900"></button>
+                                <button class="color-swatch bg-pink-300"></button>
+                                <button class="color-swatch bg-yellow-400"></button>
+                            </div>
+                        </div>
+                        
+                        <!-- Material Filter -->
+                        <div>
+                            <h3 class="font-medium mb-4">Material</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="material1" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="material1" class="ml-2 text-sm">Full-grain Leather</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="material2" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="material2" class="ml-2 text-sm">Saffiano Leather</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="material3" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="material3" class="ml-2 text-sm">Suede</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="material4" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="material4" class="ml-2 text-sm">Vegan Leather</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Hardware Filter -->
+                        <div>
+                            <h3 class="font-medium mb-4">Hardware</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="hardware1" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="hardware1" class="ml-2 text-sm">Gold</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="hardware2" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="hardware2" class="ml-2 text-sm">Silver</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="hardware3" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="hardware3" class="ml-2 text-sm">Matte Black</label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Availability -->
+                        <div>
+                            <h3 class="font-medium mb-4">Availability</h3>
+                            <div class="space-y-4">
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="stock1" class="rounded border-warmgray text-gold focus:ring-gold" checked>
+                                    <label for="stock1" class="ml-2 text-sm">In Stock</label>
+                                </div>
+                                <div class="flex items-center">
+                                    <input type="checkbox" id="stock2" class="rounded border-warmgray text-gold focus:ring-gold">
+                                    <label for="stock2" class="ml-2 text-sm">Pre-order</label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </aside>
+                
+                <!-- Product Grid -->
+                <div class="flex-1">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                        <!-- Product 1 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/22" alt="Milano Crossbody Bag" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-gold text-white text-xs px-2 py-1">NEW</span>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Milano Crossbody</h3>
+                            <p class="text-warmgray">Nero Leather</p>
+                            <p class="text-gold mt-2">₹14,990</p>
+                        </div>
+                        
+                        <!-- Product 2 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/23" alt="Verona Tote Bag" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Verona Tote</h3>
+                            <p class="text-warmgray">Ivory Saffiano</p>
+                            <p class="text-gold mt-2">₹19,990</p>
+                        </div>
+                        
+                        <!-- Product 3 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/24" alt="Ravello Shoulder Bag" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                                <div class="absolute top-4 left-4">
+                                    <span class="bg-charcoal text-white text-xs px-2 py-1">LIMITED</span>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Ravello Shoulder</h3>
+                            <p class="text-warmgray">Bordeaux Leather</p>
+                            <p class="text-gold mt-2">₹16,490</p>
+                        </div>
+                        
+                        <!-- Product 4 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/25" alt="Luna Clutch" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Luna Clutch</h3>
+                            <p class="text-warmgray">Gold Metallic</p>
+                            <p class="text-gold mt-2">₹12,990</p>
+                        </div>
+                        
+                        <!-- Product 5 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/26" alt="Florence Satchel" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Florence Satchel</h3>
+                            <p class="text-warmgray">Olive Leather</p>
+                            <p class="text-gold mt-2">₹22,990</p>
+                        </div>
+                        
+                        <!-- Product 6 -->
+                        <div class="product-card group">
+                            <div class="relative overflow-hidden mb-4">
+                                <img src="http://static.photos/black/640x800/27" alt="Siena Backpack" class="w-full aspect-square object-cover">
+                                <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                                <div class="absolute top-4 right-4">
+                                    <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                                        <i data-feather="heart"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <h3 class="font-medium">Siena Backpack</h3>
+                            <p class="text-warmgray">Nudo Leather</p>
+                            <p class="text-gold mt-2">₹18,490</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Pagination -->
+                    <div class="mt-12 flex justify-center">
+                        <nav class="flex items-center space-x-2">
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full border border-porcelain hover:bg-porcelain transition">
+                                <i data-feather="chevron-left" class="w-4 h-4"></i>
+                            </button>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full bg-gold text-white">1</button>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full border border-porcelain hover:bg-porcelain transition">2</button>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full border border-porcelain hover:bg-porcelain transition">3</button>
+                            <span class="px-2">...</span>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full border border-porcelain hover:bg-porcelain transition">8</button>
+                            <button class="w-10 h-10 flex items-center justify-center rounded-full border border-porcelain hover:bg-porcelain transition">
+                                <i data-feather="chevron-right" class="w-4 h-4"></i>
+                            </button>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Mobile Filters Overlay -->
+    <div id="filterOverlay" class="fixed inset-0 bg-black bg-opacity-50 z-50 filter-overlay closed" onclick="toggleFilters()">
+        <div class="absolute right-0 top-0 bottom-0 w-4/5 max-w-sm bg-white p-6 overflow-y-auto" onclick="event.stopPropagation()">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-xl font-serif">Filters</h2>
+                <button onclick="toggleFilters()">
+                    <i data-feather="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+            
+            <!-- Price Filter -->
+            <div class="mb-8">
+                <h3 class="font-medium mb-4">Price</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-price1" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-price1" class="ml-2 text-sm">Under ₹10,000</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-price2" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-price2" class="ml-2 text-sm">₹10,000 - ₹20,000</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-price3" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-price3" class="ml-2 text-sm">₹20,000 - ₹30,000</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-price4" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-price4" class="ml-2 text-sm">Over ₹30,000</label>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Color Filter -->
+            <div class="mb-8">
+                <h3 class="font-medium mb-4">Color</h3>
+                <div class="flex flex-wrap gap-2">
+                    <button class="color-swatch bg-black active"></button>
+                    <button class="color-swatch bg-white"></button>
+                    <button class="color-swatch bg-red-700"></button>
+                    <button class="color-swatch bg-amber-100"></button>
+                    <button class="color-swatch bg-green-800"></button>
+                    <button class="color-swatch bg-blue-900"></button>
+                    <button class="color-swatch bg-pink-300"></button>
+                    <button class="color-swatch bg-yellow-400"></button>
+                </div>
+            </div>
+            
+            <!-- Material Filter -->
+            <div class="mb-8">
+                <h3 class="font-medium mb-4">Material</h3>
+                <div class="space-y-4">
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-material1" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-material1" class="ml-2 text-sm">Full-grain Leather</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-material2" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-material2" class="ml-2 text-sm">Saffiano Leather</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-material3" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-material3" class="ml-2 text-sm">Suede</label>
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" id="m-material4" class="rounded border-warmgray text-gold focus:ring-gold">
+                        <label for="m-material4" class="ml-2 text-sm">Vegan Leather</label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="sticky bottom-0 bg-white pt-4 pb-6">
+                <button class="w-full bg-gold text-white py-3 mb-2">Apply Filters</button>
+                <button class="w-full text-gold py-3" onclick="toggleFilters()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-12 pb-8">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Shop -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Handbags</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Totes</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Crossbody</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Shoulder Bags</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Care -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Customer Care</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Warranty</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Track Order</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- About -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">About</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Craftsmanship</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="hover:text-gold transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                    <p class="mb-2">Bella Vita Atelier</p>
+                    <p class="mb-2">Via della Spiga, 1</p>
+                    <p class="mb-2">20121 Milano, Italy</p>
+                    <p class="mb-4">+39 02 123 4567</p>
+                    <p>hello@bellavita.com</p>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-porcelain">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-warmgray mb-4 md:mb-0">© 2023 Bella Vita. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Privacy Policy</a>
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Terms of Service</a>
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+        
+        function toggleFilters() {
+            const overlay = document.getElementById('filterOverlay');
+            overlay.classList.toggle('closed');
+        }
+    </script>
+</body>
+</html>

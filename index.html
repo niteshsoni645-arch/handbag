@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bella Vita | Italian Luxury Handbags</title>
+    <meta name="description" content="Discover exquisite Italian craftsmanship with our premium collection of luxury handbags, crafted from the finest full-grain leathers with signature gold hardware.">
+    <link rel="icon" type="image/x-icon" href="/favicon.ico">
+    
+    <!-- Preconnect to external resources -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Styles & Scripts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/feather-icons/dist/feather.min.js"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        porcelain: '#F7F5F2',
+                        offwhite: '#FBFAF7',
+                        charcoal: '#111111',
+                        warmgray: '#6E6E6E',
+                        gold: '#C4A962',
+                    },
+                    fontFamily: {
+                        serif: ['Playfair Display', 'serif'],
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        .hero-slide {
+            background-image: url('http://static.photos/black/1200x630/1');
+            background-size: cover;
+            background-position: center;
+        }
+        .category-tile:hover img {
+            transform: scale(1.05);
+        }
+        .product-card:hover .quick-view {
+            opacity: 1;
+        }
+        .gold-divider {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, #C4A962 50%, transparent);
+        }
+    </style>
+</head>
+<body class="font-sans bg-offwhite text-charcoal antialiased">
+    <!-- Header -->
+    <header class="sticky top-0 z-50 bg-white shadow-sm">
+        <div class="container mx-auto px-4 py-4 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="/" class="text-2xl font-serif tracking-wider">BELLA VITA</a>
+            
+            <!-- Main Navigation -->
+            <nav class="hidden lg:flex space-x-8">
+                <a href="#" class="hover:text-gold transition">Handbags</a>
+                <a href="#" class="hover:text-gold transition">Totes</a>
+                <a href="#" class="hover:text-gold transition">Crossbody</a>
+                <a href="#" class="hover:text-gold transition">Shoulder Bags</a>
+                <a href="#" class="hover:text-gold transition">New Arrivals</a>
+            </nav>
+            
+            <!-- Utility Icons -->
+            <div class="flex items-center space-x-6">
+                <button class="hover:text-gold transition">
+                    <i data-feather="search"></i>
+                </button>
+                <button class="hover:text-gold transition">
+                    <i data-feather="user"></i>
+                </button>
+                <button class="hover:text-gold transition">
+                    <i data-feather="heart"></i>
+                </button>
+                <button class="hover:text-gold transition relative">
+                    <i data-feather="shopping-bag"></i>
+                    <span class="absolute -top-2 -right-2 bg-gold text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Carousel -->
+    <section class="relative">
+        <div class="hero-slide h-screen max-h-[800px] flex items-center">
+            <div class="container mx-auto px-4 text-white" data-aos="fade-up">
+                <h1 class="text-5xl md:text-6xl lg:text-7xl font-serif mb-6">Italian Elegance, Crafted for You</h1>
+                <p class="text-xl max-w-2xl mb-8">Discover limited-edition handbags in full-grain leather with signature gold hardware.</p>
+                <div class="flex space-x-4">
+                    <a href="#" class="bg-gold hover:bg-opacity-90 text-white px-8 py-3 font-medium transition">Shop New Arrivals</a>
+                    <a href="#" class="border border-white hover:bg-white hover:text-charcoal px-8 py-3 font-medium transition">Explore Collections</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shop by Category -->
+    <section class="py-20 container mx-auto px-4">
+        <h2 class="text-3xl font-serif text-center mb-12">Shop by Category</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Category Tile 1 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/2" alt="Crossbody Bags" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Crossbody</h3>
+                </div>
+            </div>
+            
+            <!-- Category Tile 2 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/3" alt="Tote Bags" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Totes</h3>
+                </div>
+            </div>
+            
+            <!-- Category Tile 3 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/4" alt="Shoulder Bags" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Shoulder Bags</h3>
+                </div>
+            </div>
+            
+            <!-- Category Tile 4 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/5" alt="Clutches" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Clutches</h3>
+                </div>
+            </div>
+            
+            <!-- Category Tile 5 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/6" alt="Backpacks" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Backpacks</h3>
+                </div>
+            </div>
+            
+            <!-- Category Tile 6 -->
+            <div class="category-tile group overflow-hidden relative">
+                <div class="aspect-square overflow-hidden">
+                    <img src="http://static.photos/black/640x360/7" alt="Wallets" class="w-full h-full object-cover transition duration-500">
+                </div>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <h3 class="text-2xl font-serif text-white bg-black bg-opacity-50 px-6 py-2">Wallets</h3>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Collections -->
+    <section class="py-20 bg-porcelain">
+        <div class="container mx-auto px-4">
+            <h2 class="text-3xl font-serif text-center mb-12">Featured Collections</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Collection 1 -->
+                <div class="group relative overflow-hidden" data-aos="fade-up">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="http://static.photos/black/640x800/8" alt="Italian Atelier Collection" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-serif text-white mb-2">Italian Atelier</h3>
+                            <a href="#" class="text-white border-b border-white hover:border-gold hover:text-gold transition">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 2 -->
+                <div class="group relative overflow-hidden" data-aos="fade-up" data-aos-delay="100">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="http://static.photos/black/640x800/9" alt="Gold Hardware Collection" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-serif text-white mb-2">Gold Hardware</h3>
+                            <a href="#" class="text-white border-b border-white hover:border-gold hover:text-gold transition">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Collection 3 -->
+                <div class="group relative overflow-hidden" data-aos="fade-up" data-aos-delay="200">
+                    <div class="aspect-[4/5] overflow-hidden">
+                        <img src="http://static.photos/black/640x800/10" alt="Evening Edit Collection" class="w-full h-full object-cover transition duration-500 group-hover:scale-105">
+                    </div>
+                    <div class="absolute inset-0 bg-black bg-opacity-20 flex items-end p-6">
+                        <div>
+                            <h3 class="text-2xl font-serif text-white mb-2">Evening Edit</h3>
+                            <a href="#" class="text-white border-b border-white hover:border-gold hover:text-gold transition">Shop Collection</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Best Sellers -->
+    <section class="py-20 container mx-auto px-4">
+        <div class="flex justify-between items-center mb-12">
+            <h2 class="text-3xl font-serif">Best Sellers</h2>
+            <a href="#" class="text-gold hover:underline">View All</a>
+        </div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8">
+            <!-- Product 1 -->
+            <div class="product-card group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="http://static.photos/black/640x800/11" alt="Milano Crossbody Bag" class="w-full aspect-square object-cover">
+                    <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                    <div class="absolute top-4 right-4">
+                        <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                            <i data-feather="heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <h3 class="font-medium">Milano Crossbody</h3>
+                <p class="text-warmgray">Nero Leather</p>
+                <p class="text-gold mt-2">₹14,990</p>
+            </div>
+            
+            <!-- Product 2 -->
+            <div class="product-card group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="http://static.photos/black/640x800/12" alt="Verona Tote Bag" class="w-full aspect-square object-cover">
+                    <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                    <div class="absolute top-4 right-4">
+                        <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                            <i data-feather="heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <h3 class="font-medium">Verona Tote</h3>
+                <p class="text-warmgray">Ivory Saffiano</p>
+                <p class="text-gold mt-2">₹19,990</p>
+            </div>
+            
+            <!-- Product 3 -->
+            <div class="product-card group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="http://static.photos/black/640x800/13" alt="Ravello Shoulder Bag" class="w-full aspect-square object-cover">
+                    <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                    <div class="absolute top-4 right-4">
+                        <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                            <i data-feather="heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <h3 class="font-medium">Ravello Shoulder</h3>
+                <p class="text-warmgray">Bordeaux Leather</p>
+                <p class="text-gold mt-2">₹16,490</p>
+            </div>
+            
+            <!-- Product 4 -->
+            <div class="product-card group">
+                <div class="relative overflow-hidden mb-4">
+                    <img src="http://static.photos/black/640x800/14" alt="Luna Clutch" class="w-full aspect-square object-cover">
+                    <button class="quick-view absolute bottom-4 left-1/2 -translate-x-1/2 bg-white text-charcoal px-6 py-2 opacity-0 group-hover:opacity-100 transition">Quick View</button>
+                    <div class="absolute top-4 right-4">
+                        <button class="bg-white p-2 rounded-full hover:text-gold transition">
+                            <i data-feather="heart"></i>
+                        </button>
+                    </div>
+                </div>
+                <h3 class="font-medium">Luna Clutch</h3>
+                <p class="text-warmgray">Gold Metallic</p>
+                <p class="text-gold mt-2">₹12,990</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- The Craft -->
+    <section class="py-20 bg-porcelain">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row items-center">
+                <div class="lg:w-1/2 mb-12 lg:mb-0 lg:pr-12" data-aos="fade-right">
+                    <img src="http://static.photos/black/640x800/15" alt="Italian Craftsmanship" class="w-full">
+                </div>
+                <div class="lg:w-1/2" data-aos="fade-left">
+                    <h2 class="text-3xl font-serif mb-6">The Art of Italian Craftsmanship</h2>
+                    <p class="text-lg mb-6">Each Bella Vita handbag is meticulously crafted by master artisans in Florence, using techniques perfected over generations. Our full-grain leathers are hand-selected for their exceptional quality and character.</p>
+                    <p class="text-lg mb-8">From the precise stitching to the hand-applied edge paint, every detail reflects our commitment to enduring quality and timeless design.</p>
+                    <a href="#" class="border border-charcoal hover:bg-charcoal hover:text-white px-8 py-3 font-medium transition inline-block">Our Craftsmanship</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instagram/UGC -->
+    <section class="py-20 container mx-auto px-4">
+        <h2 class="text-3xl font-serif text-center mb-12">#BellaVitaMoments</h2>
+        <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2">
+            <img src="http://static.photos/black/320x320/16" alt="Instagram post" class="w-full aspect-square object-cover">
+            <img src="http://static.photos/black/320x320/17" alt="Instagram post" class="w-full aspect-square object-cover">
+            <img src="http://static.photos/black/320x320/18" alt="Instagram post" class="w-full aspect-square object-cover">
+            <img src="http://static.photos/black/320x320/19" alt="Instagram post" class="w-full aspect-square object-cover">
+            <img src="http://static.photos/black/320x320/20" alt="Instagram post" class="w-full aspect-square object-cover">
+            <img src="http://static.photos/black/320x320/21" alt="Instagram post" class="w-full aspect-square object-cover">
+        </div>
+    </section>
+
+    <!-- Press -->
+    <section class="py-12 bg-porcelain">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-wrap justify-center items-center gap-12">
+                <img src="http://static.photos/white/200x200/1" alt="Vogue" class="h-8 opacity-60 hover:opacity-100 transition">
+                <img src="http://static.photos/white/200x200/2" alt="Bazaar" class="h-8 opacity-60 hover:opacity-100 transition">
+                <img src="http://static.photos/white/200x200/3" alt="Elle" class="h-8 opacity-60 hover:opacity-100 transition">
+                <img src="http://static.photos/white/200x200/4" alt="GQ" class="h-8 opacity-60 hover:opacity-100 transition">
+                <img src="http://static.photos/white/200x200/5" alt="Vogue India" class="h-8 opacity-60 hover:opacity-100 transition">
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter -->
+    <section class="py-20 bg-charcoal text-white">
+        <div class="container mx-auto px-4 text-center max-w-3xl">
+            <h2 class="text-3xl font-serif mb-6">Join Our World</h2>
+            <p class="text-lg mb-8">Subscribe to receive exclusive access to new collections, private sales, and Italian style inspiration.</p>
+            <form class="flex flex-col sm:flex-row gap-4 justify-center">
+                <input type="email" placeholder="Your email address" class="px-6 py-3 bg-transparent border border-warmgray focus:border-gold focus:outline-none flex-grow max-w-md">
+                <button type="submit" class="bg-gold hover:bg-opacity-90 text-charcoal px-8 py-3 font-medium transition">Subscribe</button>
+            </form>
+            <p class="text-sm text-warmgray mt-4">By subscribing, you agree to our Privacy Policy and consent to receive updates.</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white pt-20 pb-12">
+        <div class="container mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-12">
+                <!-- Shop -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Shop</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">New Arrivals</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Handbags</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Totes</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Crossbody</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Shoulder Bags</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Customer Care -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Customer Care</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">Shipping & Returns</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Warranty</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Size Guide</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Track Order</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <!-- About -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">About</h3>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-gold transition">Our Story</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Craftsmanship</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Sustainability</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Careers</a></li>
+                        <li><a href="#" class="hover:text-gold transition">Store Locator</a></li>
+                    </ul>
+                </div>
+                
+                <!-- Contact -->
+                <div>
+                    <h3 class="font-serif text-lg mb-4">Connect</h3>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="hover:text-gold transition"><i data-feather="instagram"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="facebook"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="twitter"></i></a>
+                        <a href="#" class="hover:text-gold transition"><i data-feather="pinterest"></i></a>
+                    </div>
+                    <p class="mb-2">Bella Vita Atelier</p>
+                    <p class="mb-2">Via della Spiga, 1</p>
+                    <p class="mb-2">20121 Milano, Italy</p>
+                    <p class="mb-4">+39 02 123 4567</p>
+                    <p>hello@bellavita.com</p>
+                </div>
+            </div>
+            
+            <!-- Bottom Footer -->
+            <div class="pt-8 border-t border-porcelain">
+                <div class="flex flex-col md:flex-row justify-between items-center">
+                    <p class="text-sm text-warmgray mb-4 md:mb-0">© 2023 Bella Vita. All rights reserved.</p>
+                    <div class="flex space-x-6">
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Privacy Policy</a>
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Terms of Service</a>
+                        <a href="#" class="text-sm text-warmgray hover:text-gold transition">Sitemap</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true
+        });
+        feather.replace();
+    </script>
+</body>
+</html>
